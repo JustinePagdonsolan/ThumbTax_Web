@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deductions | Thumb-Tax</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-deductions">
+    <div class="dashboard-layout">
+        <aside class="sidebar animate-enter">
+            <div class="brand-area">
+                <div class="logo-box">
+                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13l2 2 4-4"/></svg>
+                </div>
+                <div><h3 style="margin: 0; font-size: 1.1rem;">Thumb-Tax</h3></div>
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item"><span>📊</span> Dashboard</a>
+                <a href="calculator.html" class="nav-item"><span>🧮</span> Calculator</a>
+                <a href="#" class="nav-item active"><span>📉</span> Deductions</a>
+                <a href="history.html" class="nav-item"><span>🕒</span> History</a>
+                <a href="reminders.html" class="nav-item"><span>🔔</span> Reminders</a>
+                <div style="flex-grow: 1;"></div>
+                <a href="settings.html" class="nav-item"><span>⚙️</span> Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <!-- VIEW 1: THE TABLE LIST -->
+            <div id="view-list" class="animate-enter">
+                <header class="header">
+                    <div>
+                        <h1 class="page-title">Expense Tracker</h1>
+                        <p class="page-subtitle">Centralized database of your business deductions.</p>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="dashboard.html" class="btn btn-outline">Cancel & Back</a>
+                        <button class="btn btn-primary" onclick="showToast('Receipt Upload Form Loaded')"><span>+</span> Add Receipt</button>
+                    </div>
+                </header>
+
+                <div class="table-container">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction Date</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Oct 24, 2025</strong><div style="font-size: 0.8rem; color: #999;">10:42 AM</div></td>
+                                <td><span style="background: #EDF2F7; padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: 600;">Software</span></td>
+                                <td>Adobe Creative Cloud Sub.</td>
+                                <td style="font-weight: 600;">₱1,500.00</td>
+                                <td><span class="status-badge status-success">Verified</span></td>
+                                <td><button class="btn-icon" style="color: #CBD5E0;" onclick="openActionView('Adobe Creative Cloud')">⋮</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Oct 20, 2025</strong><div style="font-size: 0.8rem; color: #999;">02:15 PM</div></td>
+                                <td><span style="background: #EDF2F7; padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: 600;">Equipment</span></td>
+                                <td>Ergonomic Laptop Stand</td>
+                                <td style="font-weight: 600;">₱2,300.00</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td><button class="btn-icon" style="color: #CBD5E0;" onclick="openActionView('Laptop Stand')">⋮</button></td>
+                            </tr>
+                             <tr>
+                                <td><strong>Oct 15, 2025</strong><div style="font-size: 0.8rem; color: #999;">09:00 AM</div></td>
+                                <td><span style="background: #EDF2F7; padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: 600;">Utilities</span></td>
+                                <td>Fiber Internet Bill</td>
+                                <td style="font-weight: 600;">₱1,899.00</td>
+                                <td><span class="status-badge status-success">Verified</span></td>
+                                <td><button class="btn-icon" style="color: #CBD5E0;" onclick="openActionView('Fiber Internet Bill')">⋮</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VIEW 2: THE ACTION MENU (Hidden by default) -->
+            <div id="view-actions" class="animate-right" style="display: none;">
+                <header class="header">
+                    <div>
+                        <h1 class="page-title">Manage Entry</h1>
+                        <p class="page-subtitle">Selected Item: <strong id="selected-item-name" style="color: var(--primary);">--</strong></p>
+                    </div>
+                    <!-- BACK BUTTON TO RETURN TO LIST -->
+                    <button class="btn btn-outline" onclick="closeActionView()">← Back to List</button>
+                </header>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div class="action-card" onclick="showToast('Edit mode enabled')">
+                        <span class="action-icon">✏️</span>
+                        <span class="action-title">Edit Details</span>
+                        <span class="action-desc">Modify amount or date</span>
+                    </div>
+                    <div class="action-card" onclick="showToast('Receipt image downloaded')">
+                        <span class="action-icon">📥</span>
+                        <span class="action-title">Download Receipt</span>
+                        <span class="action-desc">Save copy of proof</span>
+                    </div>
+                    <div class="action-card" onclick="showToast('Item flagged for review')">
+                        <span class="action-icon">🚩</span>
+                        <span class="action-title">Flag for Review</span>
+                        <span class="action-desc">Mark as uncertain</span>
+                    </div>
+                    <div class="action-card" style="border-color: #FED7D7;" onclick="showToast('Item deleted successfully')">
+                        <span class="action-icon">🗑️</span>
+                        <span class="action-title" style="color: #E53E3E;">Delete Entry</span>
+                        <span class="action-desc">Remove permanently</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Navigation Logic
+        function openActionView(itemName) {
+            document.getElementById('view-list').style.display = 'none';
+            document.getElementById('view-actions').style.display = 'block';
+            document.getElementById('selected-item-name').innerText = itemName;
+        }
+
+        function closeActionView() {
+            document.getElementById('view-actions').style.display = 'none';
+            document.getElementById('view-list').style.display = 'block';
+        }
+
+        // Toast Logic
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span class="toast-icon">✓</span> ${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.classList.add('show'); }, 100);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => { document.body.removeChild(toast); }, 400); }, 3000);
+        }
+    </script>
+</body>
+</html>

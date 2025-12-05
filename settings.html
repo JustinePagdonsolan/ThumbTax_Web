@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Thumb-Tax</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-settings">
+    <div class="dashboard-layout">
+        <aside class="sidebar animate-enter">
+            <div class="brand-area">
+                <div class="logo-box">
+                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13l2 2 4-4"/></svg>
+                </div>
+                <div><h3 style="margin: 0; font-size: 1.1rem;">Thumb-Tax</h3></div>
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item"><span>📊</span> Dashboard</a>
+                <a href="calculator.html" class="nav-item"><span>🧮</span> Calculator</a>
+                <a href="deductions.html" class="nav-item"><span>📉</span> Deductions</a>
+                <a href="history.html" class="nav-item"><span>🕒</span> History</a>
+                <a href="reminders.html" class="nav-item"><span>🔔</span> Reminders</a>
+                <div style="flex-grow: 1;"></div>
+                <a href="#" class="nav-item active"><span>⚙️</span> Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header animate-enter delay-1">
+                <div>
+                    <h1 class="page-title">Interface Settings</h1>
+                    <p class="page-subtitle">Personalize your workspace experience.</p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+                    <button class="btn btn-primary" onclick="showToast('Preferences saved successfully!')">Save Preferences</button>
+                </div>
+            </header>
+
+            <div class="animate-enter delay-2">
+                <div class="form-card" style="margin-bottom: 30px;">
+                    <h3 style="margin-bottom: 10px;">Visual Appearance</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">Control how the application renders on your screen.</p>
+
+                    <div class="toggle-row">
+                        <div>
+                            <strong style="display: block; font-size: 1rem;">Dark Mode</strong>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Switch to high-contrast dark theme.</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div>
+                            <strong style="display: block; font-size: 1rem;">Reduced Motion</strong>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Disable animations for faster performance.</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <h3 style="margin-bottom: 10px;">Accessibility</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">Tools to help you navigate efficiently.</p>
+
+                    <div class="toggle-row">
+                        <div>
+                            <strong style="display: block; font-size: 1rem;">High Contrast Borders</strong>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Add stark outlines to inputs and cards.</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div>
+                            <strong style="display: block; font-size: 1rem;">Compact Table View</strong>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Show more rows of data on one screen.</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span class="toast-icon">✓</span> ${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.classList.add('show'); }, 100);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => { document.body.removeChild(toast); }, 400); }, 3000);
+        }
+    </script>
+</body>
+</html>

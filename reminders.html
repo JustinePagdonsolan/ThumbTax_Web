@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminders | Thumb-Tax</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-reminders">
+    <div class="dashboard-layout">
+        <aside class="sidebar animate-enter">
+            <div class="brand-area">
+                <div class="logo-box">
+                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13l2 2 4-4"/></svg>
+                </div>
+                <div><h3 style="margin: 0; font-size: 1.1rem;">Thumb-Tax</h3></div>
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-item"><span>📊</span> Dashboard</a>
+                <a href="calculator.html" class="nav-item"><span>🧮</span> Calculator</a>
+                <a href="deductions.html" class="nav-item"><span>📉</span> Deductions</a>
+                <a href="history.html" class="nav-item"><span>🕒</span> History</a>
+                <a href="#" class="nav-item active"><span>🔔</span> Reminders</a>
+                <div style="flex-grow: 1;"></div>
+                <a href="settings.html" class="nav-item"><span>⚙️</span> Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header animate-enter delay-1">
+                <div>
+                    <h1 class="page-title">Deadlines & Alerts</h1>
+                    <p class="page-subtitle">Stay ahead of BIR schedules and avoid penalties.</p>
+                </div>
+                <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+            </header>
+
+            <div class="animate-enter delay-2" style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="card" style="flex-direction: row; align-items: center; border-left: 6px solid #DD6B20; padding: 25px;">
+                    <div style="background: #FFFAF0; padding: 15px 20px; border-radius: 12px; text-align: center; margin-right: 25px;">
+                        <div style="font-weight: 800; color: #DD6B20; font-size: 0.9rem; letter-spacing: 1px;">APR</div>
+                        <div style="font-size: 2rem; font-weight: 800; line-height: 1;">15</div>
+                    </div>
+                    <div>
+                        <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 5px;">
+                            <h3>Annual Income Tax Return</h3>
+                            <span class="status-badge status-pending">Upcoming</span>
+                        </div>
+                        <p style="color: var(--text-secondary);">Deadline for filing BIR Form 1701 for the previous taxable year.</p>
+                    </div>
+                </div>
+
+                <div class="card" style="flex-direction: row; align-items: center; border-left: 6px solid #2A9D8F; padding: 25px; opacity: 0.8;">
+                    <div style="background: #E6FFFA; padding: 15px 20px; border-radius: 12px; text-align: center; margin-right: 25px;">
+                        <div style="font-weight: 800; color: #2A9D8F; font-size: 0.9rem; letter-spacing: 1px;">OCT</div>
+                        <div style="font-size: 2rem; font-weight: 800; line-height: 1;">25</div>
+                    </div>
+                    <div>
+                        <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 5px;">
+                            <h3 style="text-decoration: line-through; color: #999;">3rd Quarter Percentage Tax</h3>
+                            <span class="status-badge status-success">Completed</span>
+                        </div>
+                        <p style="color: var(--text-secondary);">Deadline for filing BIR Form 2551Q.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
